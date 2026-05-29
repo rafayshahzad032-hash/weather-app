@@ -30,30 +30,34 @@ const errorDiv = document.querySelector(".error");
 // ==========================
 
 async function checkWeather(city) {
+    city = city.trim();
 
-    if (city.trim() === "") {
-        alert("Please enter city name");
+    if (city === "") {
+        errorDiv.style.display = "block";
+        errorDiv.innerHTML = "<p>Please enter a city name.</p>";
+        weatherBox.style.display = "none";
         return;
     }
 
     try {
-    // Clean and simple way to join your URL variables
-    const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+        const encodedCity = encodeURIComponent(city);
+        const response = await fetch(apiUrl + encodedCity + `&appid=${apiKey}`);
 
-    // Check if the response failed (handles 401, 404, 500, etc.)
-    if (!response.ok) {
-        weatherBox.style.display = "none";
-        errorDiv.style.display = "block";
-        
-        if (response.status === 404) {
-            errorDiv.innerHTML = "<p>Invalid city name</p>";
-        } else if (response.status === 401) {
-            errorDiv.innerHTML = "<p>API Key not active yet. Please wait a bit.</p>";
-        } else {
-            errorDiv.innerHTML = "<p>Something went wrong</p>";
+        if (!response.ok) {
+            const errorText = await response.text();
+            weatherBox.style.display = "none";
+            errorDiv.style.display = "block";
+            console.error("Weather API error", response.status, response.statusText, errorText);
+
+            if (response.status === 404) {
+                errorDiv.innerHTML = "<p>Invalid city name</p>";
+            } else if (response.status === 401) {
+                errorDiv.innerHTML = "<p>API Key not active yet or invalid.</p>";
+            } else {
+                errorDiv.innerHTML = `<p>Request failed (${response.status}). Check console for details.</p>`;
+            }
+            return;
         }
-        return;
-    }
 
     const data = await response.json();
     console.log(data);
