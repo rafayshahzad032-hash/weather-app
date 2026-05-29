@@ -199,3 +199,32 @@ body {
 
 /* Slight spacing tweak so card sits nicely under the page header */
 .card { margin-top: 6px; }
+
+/* Responsive rules for tablets and phones */
+@media (max-width: 768px) {
+    .page-header h1 { font-size: 36px; }
+    .page-header .tagline { font-size: 14px; }
+    .card { max-width: 420px; padding: 28px 22px; }
+    .weather-icon { width: 110px; height: 110px; }
+    .temp { font-size: 52px; }
+    .city { font-size: 24px; }
+}
+
+@media (max-width: 480px) {
+    body { padding: 12px; }
+    .page-header { margin-bottom: 12px; }
+    .page-header h1 { font-size: 28px; }
+    .page-header .tagline { font-size: 12px; }
+    .card { max-width: 380px; padding: 18px 16px; border-radius: 18px; }
+    .app-title h1 { font-size: 18px; }
+    .weather-icon { width: 88px; height: 88px; }
+    .temp { font-size: 40px; }
+    .city { font-size: 18px; }
+    .description { font-size: 13px; margin-bottom: 18px; }
+    .search { gap: 8px; }
+    .search input { height: 44px; padding: 10px; font-size: 14px; }
+    .search button { width: 44px; height: 44px; }
+    .details { flex-direction: column; gap: 12px; align-items: stretch; padding-top: 16px; }
+    .col { gap: 10px; }
+    .col i { font-size: 22px; }
+}
