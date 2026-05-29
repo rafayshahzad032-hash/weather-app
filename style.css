@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 40px 35px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 400px;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.2);
+}
+
+.search {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: 12px 20px;
+    height: 50px;
+    border-radius: 30px;
+    flex: 1;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+.search input:focus {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.search input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.search button {
+    border: 0;
+    outline: 0;
+    background: #fff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    color: #4facfe;
+    font-size: 16px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.search button:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.05);
+}
+
+/* Added a dynamic floating effect to the weather logo */
+.weather-icon {
+    width: 130px;
+    height: 130px;
+    margin-top: 10px;
+    filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.15));
+    animation: floatAnimation 3s ease-in-out infinite;
+}
+
+@keyframes floatAnimation {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+.temp {
+    font-size: 64px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.city {
+    font-size: 32px;
+    font-weight: 500;
+    margin-top: -5px;
+    letter-spacing: 0.5px;
+}
+
+.description {
+    font-size: 15px;
+    text-transform: capitalize;
+    margin-top: 2px;
+    margin-bottom: 35px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 25px;
+}
+
+.col {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 14px;
+}
+
+.col i {
+    font-size: 26px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.col p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.humidity, .wind {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Formatted error state container */
+.error {
+    text-align: center;
+    font-size: 14px;
+    color: #ffdde1;
+    background: rgba(255, 77, 77, 0.25);
+    border: 1px solid rgba(255, 77, 77, 0.4);
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+.app-title {
+    margin-bottom: 25px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.app-title h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.app-title p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* Page header styles (visible at top of page) */
+.page-header {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 18px auto;
+    text-align: center;
+}
+.page-header h1 {
+    font-size: 44px;
+    margin: 8px 0 6px;
+    color: #000;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.page-header .tagline {
+    margin: 0;
+    font-size: 15px;
+    color: #111;
+}
+
+/* Slight spacing tweak so card sits nicely under the page header */
+.card { margin-top: 6px; }

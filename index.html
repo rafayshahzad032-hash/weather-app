@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast — Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Page-level header -->
+    <header class="page-header">
+        <h1>SkyCast</h1>
+        <p class="tagline">Real-time Weather Insights</p>
+    </header>
+    <div class="card">
+        <!-- App Branding Title -->
+        <div class="app-title">
+            <h1>SkyCast</h1>
+            <p>Real-time Weather Insights</p>
+        </div>
+        <div class="search">
+            <input type="text" placeholder="Enter city name" spellcheck="false" id="city-input">
+            <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        
+        <div class="error" id="error-box" style="display: none;"></div>
+
+        <div class="weather" id="weather-box" style="display: none;">
+            <img src="https://openweathermap.org/img/wn/10d@2x.png" class="weather-icon" id="weather-icon" alt="Weather Icon">
+            <h1 class="temp" id="temp">--°C</h1>
+            <h2 class="city" id="city-name">--</h2>
+            <p class="description" id="description">--</p>
+            
+            <div class="details">
+                <div class="col">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div>
+                        <p class="humidity" id="humidity">--%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <i class="fa-solid fa-wind"></i>
+                    <div>
+                        <p class="wind" id="wind">-- km/h</p>
+                        <p>Wind Speed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
